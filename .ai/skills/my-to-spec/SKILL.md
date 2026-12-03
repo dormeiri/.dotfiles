@@ -1,5 +1,5 @@
 ---
-name: to-spec
+name: my-to-spec
 description: "Turn the current conversation into a spec: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---

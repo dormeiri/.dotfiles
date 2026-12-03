@@ -1,6 +1,7 @@
 ---
-name: code-review
+name: my-code-review
 description: "Review a git diff for coding standards, operational excellence, and spec compliance."
+disable-model-invocation: true
 ---
 
 # Code Review

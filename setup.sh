@@ -17,8 +17,9 @@ cd ~/.dotfiles
 mkdir -p ~/.local/bin
 stow --ignore='^\.ai$' .
 # Real skills dirs, so stow links each skill and flow's install.sh can add its own next to them.
-mkdir -p ~/.claude/skills ~/.cursor/skills
+mkdir -p ~/.claude/skills ~/.claude-personal/skills ~/.cursor/skills
 stow .ai -t ~/.claude
+stow .ai -t ~/.claude-personal
 stow .ai -t ~/.cursor
 
 source ~/.zprofile
