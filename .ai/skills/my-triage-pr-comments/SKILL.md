@@ -24,7 +24,7 @@ Actions:
 1. **Fix** - minor and clearly right. Change the working tree in a sub-agent (see step 4); don't commit or push.
 2. **Answer** - a question or challenge the task, spec, or an ADR already answers. Reply citing the source, via a sub-agent (see step 4).
 3. **Clarify** - unclear what the reviewer wants. Reply asking the unblocking question, with your best reading, via a sub-agent (see step 4).
-4. **Grill** - complex, needs investigation or trade-offs. Run `/my-grill-me` with the item as the subject, record the outcome in `Notes`. Once the session settles, the outcome is one or more of:
+4. **Grill** - complex, needs investigation or trade-offs. Follow [../my-grill-me/SKILL.md](../my-grill-me/SKILL.md) with the item as the subject, record the outcome in `Notes`. Once the session settles, the outcome is one or more of:
    - **Fix** - a change in this PR, made like any other fix.
    - **Reply** - an answer or clarifying question, drafted and posted like any other reply.
    - **Follow-up** - work outside this PR's scope. If a skill can create tasks in the task tracker, create one in a sub-agent and reply with its link; otherwise reply that it's out of scope and list it for the user.

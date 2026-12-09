@@ -14,5 +14,5 @@ Run typechecking and single test files regularly.
 
 Once done, commit your work to the current branch.
 
-Call the /my-code-review skill to review the work. Commit any fixes on top.
+Review the work by following [../my-code-review/SKILL.md](../my-code-review/SKILL.md). Commit any fixes on top.
 
