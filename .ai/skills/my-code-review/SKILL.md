@@ -1,84 +1,45 @@
 ---
 name: my-code-review
-description: "Review a git diff for coding standards, operational excellence, and spec compliance."
-disable-model-invocation: true
+description: Use when asked to review a branch, a commit range or a PR, and to post the review to the PR when asked.
 ---
 
 # Code Review
 
-Run each section as a separate sub-agent against the git diff and the intent. Once the sub-agents finish, aggregate their findings into a single report.
-
-Documented repo standards (`CODING_STANDARDS.md`, `REVIEW.md`, `AGENTS.md`) override this checklist. Skip anything tooling enforces.
+Run each sub-agent below separately against the git diff and the spec, then aggregate their findings into a single report. The rules are in the `REVIEW.md` files; this skill is only the process.
 
 ## 1. Interface
 
-- **Input**: git diff (PR, branch, commit range)
-- **Check**: `Name: smell → fix`.
-- **Finding**: `file:line`, check name, reason, fix. Every finding is a judgement call, not a hard violation.
+- **Input**: a git diff (PR, branch, commit range). For a PR, use `gh` and local git; don't check out the PR in the user's working tree. Read code from the PR's head (`git show <ref>:<path>`), not from whatever is checked out.
+- **Finding**: `file:line`, rule or smell name, reason, fix, the `REVIEW.md` it comes from, its severity from that file's `## Severity` (else the root one), and its resolvability: **Clear** (the fix breaks no other rule) or **Trade-off** (the fix would break another rule; name it). When a finding is raised to Blocker, say why.
 
-## 2. Find documented resources
+## 2. Collect the rules and the spec
 
-1. Task reference in the branch name, commit messages, or PR title/description (read it with the task tracker's skill, if one is installed).
-2. A path the user passed as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+1. List the changed paths. Read the root `REVIEW.md` and every `REVIEW.md` in a directory that contains a changed file, plus any `REVIEW.md` those files point to. With no root `REVIEW.md`, use the lenses Coding standards, Operational excellence and Spec compliance with general judgment, and say so in the report.
+2. Read whichever exist of the `GLOSSARY.md` files for the changed paths, the root `GLOSSARY.md`, and the `AGENTS.md` files on the changed paths. Read the files a `REVIEW.md` says to check before flagging something.
+3. Find the spec, first hit wins:
+   1. A path passed as an argument.
+   2. The Port task in the branch name (`task_<id>/…`) or the PR body (`taskEntity?identifier=`): read its title and description with the Port MCP `list_entities` (blueprint `task`) or `port api entities get task <id>`.
+   3. A spec under `.scratch/` matching the branch name.
+
+   If nothing is found, the Spec sub-agent checks only the PR description's claims, and the report says "no spec available".
+
+4. List the changed context files, as the root `REVIEW.md` `## AI context` section defines them. If the section is missing or none changed, the AI Context sub-agent skips and the report says why.
 
 ## 3. Run the sub-agents
 
-### Sub-agent #1: Coding Standards
+Run one sub-agent per `##` section of the root `REVIEW.md` other than `## Severity`; the table adds inputs for the sections it names. Each sub-agent gets the diff command and commit list, plus its lens's rules pasted in full inside `<rules>` tags (it has no other access to them): the root and service `## Severity` sections, the Finding definition above, its section of the root `REVIEW.md`, and the service `REVIEW.md` rules that fit its lens. Brief each one: "Report per file/hunk. Cite the `REVIEW.md` file and rule or smell for each finding, quote the hunk, and give both labels. Name what triggers each finding (for security: where the input comes from, where it does harm, and the missing check); drop what you can't show. Skip anything the repo's tooling enforces (its linters, formatter, type checker and tests). Under 400 words."
 
-The prompt for this sub-agent should include:
+| Sub-agent                 | Root `REVIEW.md` section    | Extra input                                                                                                  |
+| ------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| #1 Coding Standards       | `## Coding standards`       | The `GLOSSARY.md` and `AGENTS.md` files                                                                      |
+| #2 Operational Excellence | `## Operational excellence` |                                                                                                              |
+| #3 Spec Compliance        | `## Spec compliance`        | The spec path or contents in `<spec>` tags, and the PR body                                                  |
+| #4 AI Context             | `## AI context`             | The changed context files. Brief it to search the repo for an existing home before flagging a fact as copied |
 
-- The full diff command and commit list.
-- The list of standards-source files you found in step 3, **plus the smell baseline below** pasted in full inside `<baseline>` tags (the sub-agent has no other access to it).
-- The brief, inside `<brief>` tags: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+## 4. Report
 
-<baseline>
-- **Mysterious Name**: name doesn't reveal intent, or uses an _Avoid_ term from `GLOSSARY.md` → use the canonical term.
-- **Duplicated Code**: same logic in more than one place → extract and share.
-- **Feature Envy**: method uses another object's data more than its own → move it to that object.
-- **Data Clumps**: same fields travel together → bundle into one type.
-- **Primitive Obsession**: primitive stands in for a domain concept → give it a type.
-- **Repeated Switches**: same branching on the same type in several places → polymorphism or one shared map.
-- **Shotgun Surgery**: one change needs scattered edits → co-locate what changes together.
-- **Divergent Change**: one module changes for unrelated reasons → split it.
-- **Speculative Generality**: abstraction for needs the spec doesn't have → inline it.
-- **Message Chains**: caller navigates a chain of objects → hide the walk behind one method.
-- **Middle Man**: unit mostly delegates → call the target directly.
-- **Refused Bequest**: subtype ignores most of what it inherits → use composition.
-</baseline>
+One report in the terminal, sorted Blocker, Should fix, Nit; tag each finding with its sub-agent and resolvability. Drop duplicates across sub-agents, and findings you can't confirm on the cited lines. Report a sub-agent that skipped as skipped, not as clean. Say which `REVIEW.md` files were applied and which spec was used.
 
-### Sub-agent #2: Operational Excellence
+## 5. Post to the PR
 
-The prompt for this sub-agent should include:
-
-- The full diff command and commit list.
-- **the smell baseline below** pasted in full inside `<baseline>` tags (the sub-agent has no other access to it).
-- The brief, inside `<brief>` tags: "Report, per file/hunk where relevant, (a) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls. Skip anything tooling enforces. Under 400 words."
-
-<baseline>
-- **Race Condition**: concurrent read-then-write on shared state → atomic conditional write, or serialize on one key.
-- **Performance Bottleneck**: hot path does unbounded or slow work → move off the hot path, batch, or bound it.
-- **CPU and Memory Usage**: holds or computes more than needed → stream or page, release early.
-- **Redundant Queries**: same data fetched repeatedly or per item → fetch once, or batch.
-- **Error Handling**: failure swallowed, leaks internals, or leaves partial state → typed error, compensate, log with context.
-- **Indexing and Query Optimization**: query not covered by an index, or index with no query → align indexes with queries.
-- **Logging and Observability**: no logs, or logs without context → add structured logs with context.
-</baseline>
-
-## Sub-agent #3: Spec Compliance
-
-The prompt for this sub-agent should include:
-
-- The diff command and commit list.
-- The path of the spec, or its fetched contents inside `<spec>` tags.
-- The brief, inside `<brief>` tags: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
-
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
-
-<baseline>
-- **Missing Requirements**: spec asks for something that isn't in the diff → note it.
-- **Partial Requirements**: spec asks for something that is only partially implemented → note it.
-- **Scope Creep**: diff implements something the spec didn't ask for → note it.
-- **Incorrect Implementation**: spec asks for something that is implemented incorrectly → note it.
-</baseline>
+Only when the user asks to post the review: follow [references/post-to-pr.md](references/post-to-pr.md).
