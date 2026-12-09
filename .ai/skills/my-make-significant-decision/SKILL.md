@@ -1,6 +1,7 @@
 ---
 name: my-make-significant-decision
 description: Work through a significant technical decision with the user and record it as an ADR in docs/decisions/. Use when a decision is hard to reverse, would surprise a future reader, or comes from a real trade-off between alternatives. Challenges terms against GLOSSARY.md, stress-tests the domain with concrete scenarios, and checks claims against the code.
+disable-model-invocation: true
 ---
 
 # Make a Significant Decision

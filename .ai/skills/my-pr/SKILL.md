@@ -1,6 +1,7 @@
 ---
 name: my-pr
 description: "Use when writing a PR body."
+disable-model-invocation: true
 ---
 
 Use this template for writing the PR body:
