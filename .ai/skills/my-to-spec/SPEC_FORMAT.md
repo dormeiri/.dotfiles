@@ -4,21 +4,33 @@ Task: {Link to the task in the task tracker, if a skill can read it; otherwise t
 
 ## Problem Statement
 
-{The problem that the user is facing, from the user's perspective}
+{The problem, from the perspective of whoever feels it: the user, or for Silent impact, the engineers, operators, or system metrics (cost, latency, reliability)}
 
 ## Solution Overview
 
-{The solution to the problem, from the user's perspective}
+{The solution, from that same perspective}
 
-**Impact level:** {Distruptive / Significant / Minor / Silent}
+**Impact level:** {Disruptive / Significant / Minor / Silent}
 
-### User Stories {Skip if the impact is silent}
+### User Stories {Disruptive, Significant, Minor}
 
 A LONG, numbered list of user stories. Each user story should be in the format of:
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 
 This list of user stories should be extremely extensive and cover all aspects of the feature.
+
+### Invariants {Silent}
+
+A LONG, numbered list of user-observable behaviors that stay identical through the change. Each invariant should be in the format of:
+
+1. <actor> can still <behavior>, observed through <interface>
+
+Done when every flow through the touched modules has an invariant. Each invariant is proved by before-and-after evidence, ideally an existing test at the seam passing unchanged.
+
+### Success Criteria {Silent}
+
+The measurable internal outcome that justifies the change (latency, cost, error rate, or a capability it unblocks for engineers), each with how it will be measured.
 
 ## Out of Scope
 
