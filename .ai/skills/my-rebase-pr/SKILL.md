@@ -1,5 +1,5 @@
 ---
-name: rebase-pr
+name: my-rebase-pr
 description: Rebase the current branch's PR onto origin/main, resolve conflicts, force-push, wait for checks, and restore its ready-for-review state.
 argument-hint: "Base branch (optional, defaults to main)"
 disable-model-invocation: true

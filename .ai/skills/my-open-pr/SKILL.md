@@ -1,5 +1,5 @@
 ---
-name: open-pr
+name: my-open-pr
 description: Open a GitHub pull request in the browser.
 argument-hint: "PR number or URL (optional)"
 disable-model-invocation: true

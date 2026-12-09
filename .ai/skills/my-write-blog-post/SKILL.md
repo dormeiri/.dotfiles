@@ -1,5 +1,5 @@
 ---
-name: write-blog-post
+name: my-write-blog-post
 description: Turn a brain dump (scattered ideas, talking points, conclusions) into a polished blog post with a conversational, authentic tone. Use when the user wants to write a blog post.
 disable-model-invocation: true
 ---

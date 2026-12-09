@@ -1,5 +1,5 @@
 ---
-name: pr
+name: my-pr
 description: "Use when writing a PR body."
 ---
 

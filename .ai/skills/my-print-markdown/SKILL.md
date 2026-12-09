@@ -1,5 +1,5 @@
 ---
-name: print-markdown
+name: my-print-markdown
 description: Print a markdown file from a GitHub PR or branch, exactly as it is in the repo.
 argument-hint: "PR number, URL, or branch; repo (optional); filename (optional)"
 model: haiku
