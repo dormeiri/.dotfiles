@@ -15,10 +15,9 @@ This skill takes the current conversation context and codebase understanding and
    Check with the user that these seams match their expectations.
 
 3. Decide the impact of the change on the user:
-
-   - Distruptive: The solution will require significant changes to the user's workflow or system, and may cause temporary disruption.
-   - Significant: The solution will require some changes to the user's workflow or system, but will not cause major disruption.
-   - Minor: The solution will require minor changes to the user's workflow or system, and will not cause any disruption.
-   - Silent: The solution will not require any changes to the user's workflow or system
+   - **Disruptive**: breaks existing flows; users must change their behavior.
+   - **Significant**: users can still reach existing capabilities, but need to adapt their behavior to new concepts or flows.
+   - **Minor**: users keep their behavior, and their experience improves.
+   - **Silent**: users keep their behavior, and their experience stays the same.
 
 4. Write the spec using [./SPEC_FORMAT.md](./SPEC_FORMAT.md). Write in `.scratch/` directory if not specified otherwise.
