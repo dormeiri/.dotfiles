@@ -1,6 +1,7 @@
 ---
 name: my-code-review
 description: Use when asked to review a branch, a commit range or a PR, and to post the review to the PR when asked.
+disable-model-invocation: true
 ---
 
 # Code Review
@@ -14,7 +15,7 @@ Run each sub-agent below separately against the git diff and the spec, then aggr
 
 ## 2. Collect the rules and the spec
 
-1. List the changed paths. Read the root `REVIEW.md` and every `REVIEW.md` in a directory that contains a changed file, plus any `REVIEW.md` those files point to. With no root `REVIEW.md`, use the lenses Coding standards, Operational excellence and Spec compliance with general judgment, and say so in the report.
+1. List the changed paths. Read the root `REVIEW.md` and every `REVIEW.md` in a directory that contains a changed file, plus any `REVIEW.md` those files point to. When the repo root has no `REVIEW.md`, use [REVIEW.md](./REVIEW.md) as the root `REVIEW.md`.
 2. Read whichever exist of the `GLOSSARY.md` files for the changed paths, the root `GLOSSARY.md`, and the `AGENTS.md` files on the changed paths. Read the files a `REVIEW.md` says to check before flagging something.
 3. Find the spec, first hit wins:
    1. A path passed as an argument.
